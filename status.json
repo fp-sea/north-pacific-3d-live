@@ -1,0 +1,77 @@
+{
+ "built_at": "2026-12-12T10:00:08Z",
+ "written_at": "2026-12-12T10:18:33Z",
+ "commit": "906c1a2 Weather patterns for every day and the past days most like it",
+ "publishable": true,
+ "minutes": {
+  "discover": 1.1,
+  "satellite": 5.91,
+  "export": 2.54,
+  "indicators": 0.07,
+  "archive": 5.43,
+  "lesson": 3.35,
+  "page": 0.01
+ },
+ "minutes_total": 18.4,
+ "steps_done": 148,
+ "steps_total": 148,
+ "models": {
+  "gfs": {
+   "init": "2026-12-12T00:00:00Z",
+   "pacific_steps": 58,
+   "hemisphere_steps": 37,
+   "missing_steps": 0,
+   "missing_share": 0.0
+  },
+  "ecmwf": {
+   "init": "2026-12-12T00:00:00Z",
+   "pacific_steps": 58,
+   "hemisphere_steps": 31,
+   "missing_steps": 0,
+   "missing_share": 0.0
+  },
+  "aifs": {
+   "init": "2026-12-12T00:00:00Z",
+   "pacific_steps": 32,
+   "hemisphere_steps": 32,
+   "missing_steps": 0,
+   "missing_share": 0.0
+  }
+ },
+ "missing": [],
+ "missing_by_class": {},
+ "archive": {
+  "days": 365,
+  "nh_days": 365,
+  "new": 1,
+  "failed": 0,
+  "nh_new": 0,
+  "nh_failed": 0,
+  "obs_failed": 1,
+  "stopped_by_budget": false
+ },
+ "satellite_frames": 70,
+ "opc_charts": 31,
+ "climatology": true,
+ "oisst": "2026-12-10",
+ "cpc_indices": "2026-12-12T10:15Z",
+ "tropical_cyclones": 0,
+ "afd": [
+  "HFO",
+  "SEW"
+ ],
+ "site_mb": {
+  "total": 846.8,
+  "gfs": 196.2,
+  "ecmwf": 141.8,
+  "aifs": 73.8,
+  "archive": 136.5,
+  "archive_nh": 65.1,
+  "obs": 0.1
+ },
+ "previous_tests": "301 passed, 9 warnings in 63.02s (0:01:03)",
+ "verdict": "warn",
+ "why": [
+  "site is 847 MB, near the 900 MB guard"
+ ]
+}
