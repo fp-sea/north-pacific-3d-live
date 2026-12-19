@@ -1,0 +1,105 @@
+{
+ "built_at": "2026-12-19T10:00:06Z",
+ "written_at": "2026-12-19T10:28:52Z",
+ "commit": "4cea4b5 Phones: near clipping plane just short of the scene, so a 16-bit depth buffer no longer cuts the map along a lat",
+ "publishable": true,
+ "minutes": {
+  "discover": 1.5,
+  "satellite": 6.7,
+  "export": 2.56,
+  "indicators": 0.06,
+  "ensemble": 5.49,
+  "obs_wind": 0.49,
+  "archive": 8.49,
+  "lesson": 3.45,
+  "page": 0.01
+ },
+ "minutes_total": 28.8,
+ "steps_done": 148,
+ "steps_total": 148,
+ "models": {
+  "gfs": {
+   "init": "2026-12-19T00:00:00Z",
+   "pacific_steps": 58,
+   "hemisphere_steps": 37,
+   "missing_steps": 0,
+   "missing_share": 0.0
+  },
+  "ecmwf": {
+   "init": "2026-12-19T00:00:00Z",
+   "pacific_steps": 58,
+   "hemisphere_steps": 31,
+   "missing_steps": 0,
+   "missing_share": 0.0
+  },
+  "aifs": {
+   "init": "2026-12-19T00:00:00Z",
+   "pacific_steps": 32,
+   "hemisphere_steps": 32,
+   "missing_steps": 0,
+   "missing_share": 0.0
+  }
+ },
+ "missing": [],
+ "missing_by_class": {},
+ "archive": {
+  "days": 365,
+  "nh_days": 365,
+  "new": 1,
+  "failed": 0,
+  "nh_new": 0,
+  "nh_failed": 0,
+  "obs_failed": 3,
+  "stopped_by_budget": false
+ },
+ "satellite_frames": 70,
+ "opc_charts": 31,
+ "climatology": true,
+ "oisst": null,
+ "cpc_indices": "2026-12-19T10:25Z",
+ "tropical_cyclones": 0,
+ "afd": [
+  "HFO",
+  "SEW"
+ ],
+ "site_mb": {
+  "total": 910.2,
+  "gfs": 197.2,
+  "ecmwf": 141.0,
+  "aifs": 73.0,
+  "ensemble": 60.6,
+  "archive": 138.1,
+  "archive_nh": 65.9
+ },
+ "previous_tests": "328 passed, 9 warnings in 57.61s",
+ "ensemble": {
+  "ecmwf": {
+   "init": "2026-12-19T00:00:00Z",
+   "steps": 43,
+   "members": 50,
+   "error": null
+  },
+  "gefs": {
+   "init": "2026-12-19T00:00:00Z",
+   "steps": 43,
+   "members": 31,
+   "error": null
+  },
+  "aifsens": {
+   "init": "2026-12-19T00:00:00Z",
+   "steps": 43,
+   "members": 50,
+   "error": null
+  }
+ },
+ "obs_wind": {
+  "buoys": 68,
+  "ascat_passes": 29,
+  "ascat_source": "PO.DAAC",
+  "errors": null
+ },
+ "verdict": "warn",
+ "why": [
+  "site is 910 MB, near the 900 MB guard"
+ ]
+}
