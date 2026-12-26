@@ -1,0 +1,106 @@
+{
+ "built_at": "2026-12-26T10:00:06Z",
+ "written_at": "2026-12-26T10:22:47Z",
+ "commit": "4cea4b5 Phones: near clipping plane just short of the scene, so a 16-bit depth buffer no longer cuts the map along a lat",
+ "publishable": true,
+ "minutes": {
+  "discover": 1.07,
+  "satellite": 6.07,
+  "export": 2.57,
+  "indicators": 0.06,
+  "ensemble": 5.41,
+  "obs_wind": 0.5,
+  "archive": 4.09,
+  "lesson": 2.89,
+  "page": 0.01
+ },
+ "minutes_total": 22.7,
+ "steps_done": 148,
+ "steps_total": 148,
+ "models": {
+  "gfs": {
+   "init": "2026-12-26T00:00:00Z",
+   "pacific_steps": 58,
+   "hemisphere_steps": 37,
+   "missing_steps": 0,
+   "missing_share": 0.0
+  },
+  "ecmwf": {
+   "init": "2026-12-26T00:00:00Z",
+   "pacific_steps": 58,
+   "hemisphere_steps": 31,
+   "missing_steps": 0,
+   "missing_share": 0.0
+  },
+  "aifs": {
+   "init": "2026-12-26T00:00:00Z",
+   "pacific_steps": 32,
+   "hemisphere_steps": 32,
+   "missing_steps": 0,
+   "missing_share": 0.0
+  }
+ },
+ "missing": [],
+ "missing_by_class": {},
+ "archive": {
+  "days": 365,
+  "nh_days": 365,
+  "new": 1,
+  "failed": 0,
+  "nh_new": 0,
+  "nh_failed": 0,
+  "obs_failed": 1,
+  "stopped_by_budget": false
+ },
+ "satellite_frames": 70,
+ "opc_charts": 31,
+ "climatology": true,
+ "oisst": "2026-12-24",
+ "cpc_indices": "2026-12-26T10:19Z",
+ "tropical_cyclones": 0,
+ "afd": [
+  "HFO",
+  "SEW"
+ ],
+ "site_mb": {
+  "total": 919.0,
+  "gfs": 199.4,
+  "ecmwf": 143.4,
+  "aifs": 74.5,
+  "ensemble": 60.6,
+  "archive": 139.7,
+  "archive_nh": 66.7,
+  "obs": 0.1
+ },
+ "previous_tests": "328 passed, 9 warnings in 57.35s",
+ "ensemble": {
+  "ecmwf": {
+   "init": "2026-12-26T00:00:00Z",
+   "steps": 43,
+   "members": 50,
+   "error": null
+  },
+  "gefs": {
+   "init": "2026-12-26T00:00:00Z",
+   "steps": 43,
+   "members": 31,
+   "error": null
+  },
+  "aifsens": {
+   "init": "2026-12-26T00:00:00Z",
+   "steps": 43,
+   "members": 50,
+   "error": null
+  }
+ },
+ "obs_wind": {
+  "buoys": 66,
+  "ascat_passes": 28,
+  "ascat_source": "PO.DAAC",
+  "errors": null
+ },
+ "verdict": "warn",
+ "why": [
+  "site is 919 MB, near the 900 MB guard"
+ ]
+}
