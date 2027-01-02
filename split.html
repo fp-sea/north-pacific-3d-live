@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12161c">
+<link rel="icon" type="image/png" sizes="192x192" href="atmos3d_app/icons/icon-192.png">
+<title>North Pacific 3D — split view</title>
+<style>
+  
+  :root { --bg: #12161c; --panel-bg: #1a1f28; --border: #2a323f; --text: #d7dce2; --text-muted: #8a94a3; --link: #6fb3ff; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  @supports (height: 100dvh) { html, body { height: 100dvh; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    display: flex; flex-direction: column; }
+  a { color: var(--link); }
+  .splitbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; padding: max(0.35rem, env(safe-area-inset-top)) 0.8rem 0.35rem; border-bottom: 1px solid var(--border); }
+  .splitbar h1 { margin: 0; font-size: 1rem; font-weight: 600; }
+  .splitbar label { display: inline-flex; align-items: center; gap: 0.3rem; white-space: nowrap; }
+  .splitbar .group { display: inline-flex; gap: 0.3rem; }
+  button, select { background: var(--panel-bg); color: var(--text); border: 1px solid var(--border); border-radius: 5px; padding: 0.2rem 0.5rem; font: inherit; }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--link); }
+  .foot { color: var(--text-muted); font-size: 0.72rem; padding: 0.15rem 0.8rem; display: flex; gap: 1rem; justify-content: space-between; }
+  #splitStatus { color: var(--text); }
+  .stage { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--border); }
+  .stage iframe { width: 100%; height: 100%; border: 0; display: block; background: var(--bg); min-width: 0; min-height: 0; }
+  @media (orientation: portrait) { .stage { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } }
+  .small { max-width: 32rem; margin: 3rem auto; padding: 0 1.25rem; }
+</style>
+</head>
+<body>
+
+<div class="splitbar">
+  <h1>Split view</h1>
+  <label title="Move one side and the other moves with it. On the globe, region and tilt are one thing, so the first two choices are the same there.">Move together
+    <select id="camLock"><option value="all">region, zoom and tilt</option><option value="place">region and zoom only</option><option value="off">off</option></select></label>
+  <label title="Both sides move through time and play together: at the same moment, or with the second view a set time later or earlier than the first. To set any other gap, choose 'each its own', put each side where you want it, then 'keep the gap they have now'.">Time
+    <select id="timeLock">
+      <option value="0">same on both</option>
+      <option value="6">second 6 h later</option><option value="12">second 12 h later</option><option value="24">second 1 day later</option>
+      <option value="48">second 2 days later</option><option value="72">second 3 days later</option><option value="120">second 5 days later</option><option value="168">second 7 days later</option>
+      <option value="-24">second 1 day earlier</option>
+      <option id="gapOwn" value="" hidden></option>
+      <option value="keep">keep the gap they have now</option>
+      <option value="off">each its own</option>
+    </select></label>
+  <label title="Heights stretched alike on both sides"><input type="checkbox" id="vexLock"> Same height stretch</label>
+  <span class="group">
+    <button id="copyAB" title="Make the second view the same as the first">Copy 1 → 2</button>
+    <button id="copyBA" title="Make the first view the same as the second">Copy 2 → 1</button>
+    <button id="swapAB" title="Swap the two views">⇄ Swap</button>
+  </span>
+  <button id="splitLink" title="A link that opens both views and the locks as they are">Copy link</button>
+  <span class="group">
+    <button id="keepA" title="Back to one view: the first">Keep only 1</button>
+    <button id="keepB" title="Back to one view: the second">Keep only 2</button>
+  </span>
+</div>
+<div class="foot"><span>Educational, raw model output — not official, not for navigation. <a href="guide.html#data" target="_blank" rel="noopener">Data</a>: NOAA GFS · based on ECMWF data (© ECMWF, CC BY 4.0, changed) · <a href="guide.html#split" target="_blank" rel="noopener">How to use this</a></span><span id="splitStatus" role="status"></span></div>
+<div class="stage" id="splitStage">
+  <iframe id="frameA" data-side="a" title="First view" allow="clipboard-write; fullscreen"></iframe>
+  <iframe id="frameB" data-side="b" title="Second view" allow="clipboard-write; fullscreen"></iframe>
+</div>
+<div class="small" id="splitSmall" hidden><p>The split view needs a computer or a tablet: a phone hasn't the room, or the memory, for two 3-D maps.</p>
+  <p><a id="splitSmallGo" href="atmos3d.html">Open one view instead</a></p></div>
+<script type="module" src="atmos3d_app/split.js?v=20270102100009"></script>
+
+</body>
+</html>
